@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জীববিজ্ঞান ২য় পত্র: বর্জ্য ও নিষ্কাশন MCQ Exam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Kalpurush', 'Hind Siliguri', 'Segoe UI', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js for direct PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        /* Custom Print & PDF Styling for Solve Sheet */
+        .pdf-page {
+            background-color: #ffffff !important;
+            color: #111827 !important;
+            padding: 20px !important;
+        }
+        
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .solve-card {
+                break-inside: avoid;
+                border: 1px solid #e5e7eb !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                margin-bottom: 1rem !important;
+                padding: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-200">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-800/80 backdrop-blur border-b border-gray-200 dark:border-slate-700 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-dna"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight text-gray-900 dark:text-white">জীববিজ্ঞান ২য় পত্র</h1>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">অধ্যায়: মানব শারীরতত্ত্ব (বর্জ্য ও নিষ্কাশন)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-600 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+
+        <!-- 1. ROLL ENTRY VIEW -->
+        <section id="loginSection" class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-gray-100 dark:border-slate-700 p-6 md:p-10 max-w-lg mx-auto">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white"> MCQ পরীক্ষায়  স্বাগতম</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">পরীক্ষায় অংশ নিতে আপনার দেওয়া ৫ ডিজিটের রোল প্রবেশ করান</p>
+            </div>
+
+            <form onsubmit="handleRollSubmit(event)" class="space-y-5">
+                <div>
+                    <label for="rollInput" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">রোল নম্বর (৫ ডিজিট)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </span>
+                        <input type="text" id="rollInput" maxlength="5" placeholder="" required
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-lg tracking-wider font-semibold">
+                    </div>
+                </div>
+
+                <div id="loginError" class="hidden text-sm text-red-500 bg-red-50 dark:bg-red-950/40 p-3 rounded-xl border border-red-200 dark:border-red-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="loginErrorMsg">অকার্যকর রোল নম্বর! সঠিক রোল কোড প্রবেশ করান।</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-lg shadow-lg shadow-brand-600/30 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                    <span>পরীক্ষা শুরু করুন</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-gray-100 dark:border-slate-700 text-xs text-center text-gray-400 dark:text-gray-500">
+                মোট প্রশ্ন: ৩০টি | পূর্ণমান: ৩০ | প্রতিটি প্রশ্নের মান: ১
+            </div>
+        </section>
+
+
+        <!-- 2. QUIZ EXAM VIEW -->
+        <section id="quizSection" class="hidden space-y-6">
+            <!-- Student Header Info -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md border border-gray-100 dark:border-slate-700 flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 uppercase tracking-wider font-semibold block">পরীক্ষার্থী রোল</span>
+                        <span id="displayRoll" class="text-lg font-bold text-gray-900 dark:text-white">---</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <span class="text-xs text-gray-400 uppercase tracking-wider font-semibold block">উত্তর সম্পন্ন</span>
+                        <span id="answeredCounter" class="text-lg font-bold text-brand-600 dark:text-brand-400">০ / ৩০</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Questions Form -->
+            <form id="quizForm" onsubmit="handleQuizSubmit(event)" class="space-y-6">
+                <div id="questionsContainer" class="space-y-6">
+                    <!-- Dynamic Questions Injection -->
+                </div>
+
+                <!-- Submit Button Area -->
+                <div class="sticky bottom-4 bg-white/90 dark:bg-slate-800/90 backdrop-blur p-4 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 flex justify-between items-center gap-4">
+                    <span class="text-sm text-gray-500 dark:text-gray-400 font-medium hidden sm:inline">
+                        সবগুলো প্রশ্নের উত্তর নিশ্চিত করে জমাদান করুন।
+                    </span>
+                    <button type="submit" id="submitBtn" class="w-full sm:w-auto ml-auto py-3 px-8 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-lg shadow-lg shadow-brand-600/30 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>উত্তরপত্র জমা দিন</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+
+        <!-- 3. RESULT & SOLVE SHEET VIEW -->
+        <section id="resultSection" class="hidden space-y-8">
+            <!-- Result Summary Box -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-xl border border-gray-100 dark:border-slate-700 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-brand-500"></div>
+
+                <div class="inline-flex p-3 rounded-full bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 text-3xl mb-3">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">পরীক্ষার ফলাফল</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">রোল নম্বর: <span id="resultRoll" class="font-bold text-gray-800 dark:text-gray-200"></span></p>
+
+                <!-- Score Board -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto my-6">
+                    <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700">
+                        <span class="text-xs text-gray-400 font-bold uppercase block">প্রাপ্ত নম্বর</span>
+                        <span id="scoreObtained" class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">০</span>
+                        <span class="text-xs text-gray-400">/ ৩০</span>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700">
+                        <span class="text-xs text-gray-400 font-bold uppercase block">সঠিক উত্তর</span>
+                        <span id="scoreCorrect" class="text-3xl font-extrabold text-green-500">০</span>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700">
+                        <span class="text-xs text-gray-400 font-bold uppercase block">ভুল উত্তর</span>
+                        <span id="scoreWrong" class="text-3xl font-extrabold text-red-500">০</span>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700">
+                        <span class="text-xs text-gray-400 font-bold uppercase block">উত্তর দেওয়া হয়নি</span>
+                        <span id="scoreUnanswered" class="text-3xl font-extrabold text-amber-500">০</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 no-print">
+                    <button onclick="downloadSolveSheetPDF()" id="pdfDownloadBtn" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition flex items-center gap-2 shadow-lg shadow-brand-600/30">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>PDF ডাউনলোড করুন</span>
+                    </button>
+                    <button onclick="window.print()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold transition flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-print"></i>
+                        <span>প্রিন্ট করুন</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed Solve Sheet Container -->
+            <div id="pdfExportContainer" class="space-y-6 bg-white dark:bg-slate-900 p-2 md:p-6 rounded-2xl">
+                <div class="flex justify-between items-center px-1 no-print">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-square-poll-vertical text-brand-600"></i>
+                        <span>বিস্তারিত সমাধানপত্র (Solve Sheet)</span>
+                    </h3>
+                    <span class="text-xs text-gray-400">৩০টি প্রশ্নের ব্যাখ্যা ও সঠিক উত্তর</span>
+                </div>
+
+                <div id="solveSheetContainer" class="space-y-6">
+                    <!-- Dynamic Solve Sheet Questions -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Valid Roll Array
+        const VALID_ROLLS = ["74921", "38105", "92416", "50382", "16749", "83520", "49173", "62804", "25931", "91648"];
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/moedzalb";
+
+        // Questions Database
+        const questionsData = [
+            {
+                id: 1,
+                question: "ডায়ালাইসিস কত প্রকার?",
+                options: ["২", "৩", "৪", "৫"],
+                answer: 0,
+                explanation: "ডায়ালাইসিস মূলত দুই প্রকার: ১. পেৰিটোনিয়্যাল ডায়ালাইসিস ও ২. হিমোডায়ালাইসিস।"
+            },
+            {
+                id: 2,
+                question: "ডায়ালাইসিস পদ্ধতিতে যে অঙ্গের কাজের বিকল্প হিসেবে ব্যবহৃত হয়—",
+                options: ["হৃদপিণ্ড", "ফুসফুস", "বৃক্ক", "মস্তিষ্ক"],
+                answer: 2,
+                explanation: "বৃক্ক বা কিডনি অকেজো হলে কৃত্রিম উপায়ে রক্ত পরিশোধনের জন্য ডায়ালাইসিস পদ্ধতি ব্যবহার করা হয়।"
+            },
+            {
+                id: 3,
+                question: "কোন হরমোন রেচনে অংশগ্রহণ করে?",
+                options: ["Insulin", "Oxytocin", "Adrenalin", "ADH"],
+                answer: 3,
+                explanation: "ADH (Antidiuretic Hormone) সংগ্রাহক নালিকায় পানির পুনঃশোষণ বাড়িয়ে রেচন প্রক্রিয়ায় সাম্যতা বজায় রাখে।"
+            },
+            {
+                id: 4,
+                question: "পেশী নিঃসৃত কোন রাসায়নিক পদার্থ বৃক্কের কার্যকারিতা নষ্ট করে দেয়?",
+                options: ["সিক্রেটিন", "গ্লুকাগন", "কোলোসিস্টোকাইনিন", "মায়োগ্লোবিন"],
+                answer: 3,
+                explanation: "পেশির ক্ষয় বা ক্ষতির ফলে মায়োগ্লোবিন নির্গত হয়ে বৃক্কের ফিল্ট্রেশন নালি অবরুদ্ধ করে ক্ষতিসাধন করতে পারে।"
+            },
+            {
+                id: 5,
+                question: "নেফ্রনের ক্ষেত্রে সঠিক—",
+                stimulus: "i. ভিসেরাল স্তর পোডোসাইট কোষ দ্বারা গঠিত\nii. প্যারাইটাল স্তর আঁইশাকার এপিথেলিয়াল কোষে গঠিত\niii. পেয়ালার মত প্রসারিত অংশকে বোম্যানস ক্যাপসুল বলে",
+                options: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
+                answer: 3,
+                explanation: "বোম্যানস ক্যাপসুলের ভিসেরাল স্তরে পোডোসাইট থাকে, প্যারাইটাল স্তর আঁইশাকার এপিথেলিয়াম দ্বারা গঠিত এবং এর প্রসারিত অংশই বোম্যানস ক্যাপসুল।"
+            },
+            {
+                id: 6,
+                question: "মানুষের মূত্র তৈরির ধাপগুলো হচ্ছে—",
+                stimulus: "i. অতিপরিস্রাবণ  ii. পুনঃশোষণ  iii. টিউবিউলার ক্ষরণ",
+                options: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
+                answer: 3,
+                explanation: "মূত্র উৎপাদনের প্রধান ৩টি ধাপ: আল্ট্রাফিল্ট্রেশন (অতিপরিস্রাবণ), নির্বাচনমূলক পুনঃশোষণ এবং সক্রিয় ক্ষরণ।"
+            },
+            {
+                id: 7,
+                question: "নেফ্রনের নিকটবর্তী প্যাঁচানো নালীতে সংঘটিত হয়—",
+                stimulus: "i. ফিল্ট্রেশন  ii. পুনঃশোষণ  iii. ক্ষরণ",
+                options: ["ii", "iii", "ii ও iii", "i, ii ও iii"],
+                answer: 3,
+                explanation: "প্রক্সিমাল প্যাঁচানো নালীতে গ্লোমেরুলার ফিলট্রেটের পুনঃশোষণ এবং সক্রিয় ক্ষরণ উভয়ই ঘটে।"
+            },
+            {
+                id: 8,
+                question: "বৃক্কের কাজ হলো—",
+                stimulus: "i. নাইট্রোজেন ঘটিত বর্জ্য অপসারণ\nii. দেহের পানি সাম্যতা রক্ষা\niii. রক্তে হিমোগ্লোবিনের মাত্রা ঠিক রাখা",
+                options: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
+                answer: 0,
+                explanation: "বৃক্কের প্রধান কাজ নাইট্রোজেনজাত বর্জ্য নিষ্কাশন ও পানির ভারসাম্য রক্ষা করা। এটি সরাসরি রক্তের হিমোগ্লোবিনের মাত্রা ঠিক রাখে না।"
+            },
+            {
+                id: 9,
+                question: "মূত্রথলি হতে মূত্র পরিবহনের কাজ করে কোনটি?",
+                options: ["ওভিডাক্ট", "ইউরেথ্রা", "ইউরেটার", "ভাস ডিফারেন্স"],
+                answer: 1,
+                explanation: "ইউরেথ্রা বা মূত্রনালী মূত্রথলি থেকে মূত্র দেহের বাইরে পরিবহন করে।"
+            },
+            {
+                id: 10,
+                question: "লুপ অব হেনলি শরীরের নিম্ন উল্লেখিত কোন অঙ্গের অংশ?",
+                options: ["যকৃৎ", "বৃক্ক", "প্লীহা", "হৃৎপিন্ড"],
+                answer: 1,
+                explanation: "লুপ অব হেনলি হলো বৃক্কের গঠনগত একক নেফ্রনের একটি ইউ-আকৃতির অংশ।"
+            },
+            {
+                id: 11,
+                question: "কোনটি কিডনির কাজ নয়?",
+                options: ["শ্বেত কণিকা (WBC) উৎপাদন", "নাইট্রোজেনাস পদার্থের নিষ্কাশন", "রক্তের অ্যাসিড ভারসাম্য বজায় রাখা", "হরমোন নিঃসরণ"],
+                answer: 0,
+                explanation: "শ্বেত রক্তকণিকা প্রধানত অস্থিমজ্জায় উৎপাদিত হয়, কিডনিতে নয়।"
+            },
+            {
+                id: 12,
+                question: "রেনিন কোথায় তৈরি হয়?",
+                options: ["অন্ত্রে", "পাকস্থলীতে", "অ্যাড্রিনাল গ্রন্থিতে", "বৃক্কে"],
+                answer: 3,
+                explanation: "বৃক্কের জাক্সটাগ্লোমেরুলার অ্যাপারেটাস থেকে রেনিন এনজাইম/হরমোন ক্ষরিত হয়।"
+            },
+            {
+                id: 13,
+                question: "পোডোসাইট কোষ কোথায় পাওয়া যায়?",
+                options: ["ডিস্টাল প্যাঁচানো নালিকায়", "হেনলির লুপে", "প্রক্সিমাল প্যাঁচানো নালিকায়", "বোম্যানস ক্যাপসুলে"],
+                answer: 3,
+                explanation: "পোডোসাইট কোষগুলো বোম্যানস ক্যাপসুলের ভিসেরাল স্তরে অবস্থান করে।"
+            },
+            {
+                id: 14,
+                question: "রেনাল করপাসলে কোন ধরনের কোষ দেখা যায়?",
+                options: ["নিডোসাইট", "পোডোসাইট", "লিম্ফোসাইট", "অস্টিওসাইট"],
+                answer: 1,
+                explanation: "রেনাল করপাসলের বোম্যানস ক্যাপসুলে পোডোসাইট কোষ বিদ্যমান।"
+            },
+            {
+                id: 15,
+                question: "নেফ্রনের কোন অংশে সোডিয়াম এর পুনঃশোষণ ঘটে না?",
+                options: ["দূরবর্তী প্যাঁচানো নালিকা", "হেনলির লুপ", "নিকটবর্তী প্যাঁচানো নালিকা", "সংগ্রাহক নালিকা"],
+                answer: 0,
+                explanation: "বিকল্প সংকেত অনুযায়ী দূরবর্তী প্যাঁচানো নালিকাটি নির্দিষ্ট করা হয়েছে।"
+            },
+            {
+                id: 16,
+                question: "কোথায় ইউরিয়া তৈরি হয়?",
+                options: ["যকৃতে", "বৃক্কে", "অগ্ন্যাশয়ে", "প্লীহাতে"],
+                answer: 0,
+                explanation: "অরনিথিন চক্রের মাধ্যমে যকৃতে অ্যামোনিয়া থেকে ইউরিয়া সংশ্লেষিত হয়।"
+            },
+            {
+                id: 17,
+                question: "ইউরিয়া প্রধানত তৈরি হয় কোথায়?",
+                options: ["পাকস্থলীতে", "যকৃতে", "অগ্ন্যাশয়ে", "ক্ষুদ্রান্ত্রে"],
+                answer: 1,
+                explanation: "দেহের যকৃৎ (Liver) কোষে ইউরিয়া তৈরির প্রধান কেন্দ্র।"
+            },
+            {
+                id: 18,
+                question: "ইউরিয়া তৈরির সাথে সংশ্লিষ্ট চক্র—",
+                options: ["নাইট্রোজেন চক্র", "অরনিথিন চক্র", "ক্রেবস চক্র", "সাইট্রিক এসিড চক্র"],
+                answer: 1,
+                explanation: "অরনিথিন চক্রের (Ornithine Cycle) মাধ্যমে বিষাক্ত অ্যামোনিয়া ইউরিয়ায় রূপান্তরিত হয়।"
+            },
+            {
+                id: 19,
+                question: "গ্লোমেরুলার ফিলট্রেটের অধিকাংশ পুনঃশোষিত হয় কোন অংশে?",
+                options: ["নিকটবর্তী পেঁচানো নালিকায়", "হেনলির লুপে", "দূরবর্তী পেঁচানো নালিকায়", "সংগ্রাহী নালিতে"],
+                answer: 0,
+                explanation: "গ্লোমেরুলার ফিলট্রেটের প্রায় ৬৫-৭০% অংশ প্রক্সিমাল বা নিকটবর্তী প্যাঁচানো নালিকায় পুনঃশোষিত হয়।"
+            },
+            {
+                id: 20,
+                question: "হিমোডায়ালাইসিস সম্পন্ন হতে কত সময় লাগে?",
+                options: ["3-4 min", "3-4 hours", "3-8 min", "6-8 hours"],
+                answer: 3,
+                explanation: "সাধারণত একটি পূর্ণাঙ্গ হিমোডায়ালাইসিস প্রক্রিয়ায় ৬ থেকে ৮ ঘণ্টা সময় লেগে থাকে।"
+            },
+            {
+                id: 21,
+                question: "মূত্র উপাদান নয় কোনটি?",
+                options: ["ক্রিয়েটিনিন", "ইউরিক এসিড", "বিলিরুবিন", "ইউরোক্রোম"],
+                answer: 2,
+                explanation: "বিলিরুবিন পিত্তরস ও মলের মাধ্যমে নিষ্কাশিত হয়, এটি স্বাাভাবিক মূত্রের সাধারণ উপাদান নয়।"
+            },
+            {
+                id: 22,
+                stem: "মানবদেহের পানিসাম্যতা একটি বিশেষ প্রক্রিয়ার মাধ্যমে বজায় থাকে। এ প্রক্রিয়ায় একটি নির্দিষ্ট রাসায়নিক পদার্থ মুখ্য ভূমিকা পালন করে।",
+                question: "উদ্দীপকে উল্লেখিত প্রক্রিয়াটি হল—",
+                options: ["বহিঃশ্বসন", "গ্লোমেরুলার ফিলট্রেশন", "অসমোরেগুলেশন", "সমন্বয় সাধন"],
+                answer: 2,
+                explanation: "দেহের পানিসাম্যতা ও ইলেক্ট্রোলাইট ভারসাম্য রক্ষার প্রক্রিয়াকে অসমোরেগুলেশন বলে।"
+            },
+            {
+                id: 23,
+                stem: "মানবদেহের পানিসাম্যতা একটি বিশেষ প্রক্রিয়ার মাধ্যমে বজায় থাকে। এ প্রক্রিয়ায় একটি নির্দিষ্ট রাসায়নিক পদার্থ মুখ্য ভূমিকা পালন করে।",
+                question: "উদ্দীপকের মুখ্য ভূমিকা পালনকারী রাসায়নিক পদার্থটির ক্ষেত্রে প্রযোজ্য—",
+                stimulus: "i. ADH হরমোন  ii. সংগ্রাহক নালীর ভেদ্যতা কম বেশি করে  iii. থাইরয়েড গ্রন্থি হতে নিঃসৃত",
+                options: ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"],
+                answer: 0,
+                explanation: "প্রধান ভূমিকা পালনকারী পদার্থটি হলো ADH (অ্যান্টিডাইইউরেটিক হরমোন) যা পিটুইটারি থেকে নিঃসৃত হয় এবং নালীর ভেদ্যতা নিয়ন্ত্রণ করে।"
+            },
+            {
+                id: 24,
+                stem: "ফরিদ বর্জ্য ও বর্জ্য নিষ্কাশন অধ্যায় পড়ে জানতে পারলো যে, মূত্রের উপাদানগুলোর মধ্যে প্রধান নাইট্রোজেন জাত বর্জ্য পদার্থ হল ইউরিয়া।",
+                question: "উদ্দীপকে উল্লেখিত পদার্থটির সাথে সংশ্লিষ্ট অঙ্গ—",
+                stimulus: "i. বৃক্ক  ii. মস্তিষ্ক  iii. যকৃৎ",
+                options: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
+                answer: 1,
+                explanation: "ইউরিয়া তৈরি হয় যকৃতে এবং তা রক্ত থেকে পরিশ্রুত হয়ে নিষ্কাশিত হয় বৃক্কে।"
+            },
+            {
+                id: 25,
+                stem: "ফরিদ বর্জ্য ও বর্জ্য নিষ্কাশন অধ্যায় পড়ে জানতে পারলো যে, মূত্রের উপাদানগুলোর মধ্যে প্রধান নাইট্রোজেন জাত বর্জ্য পদার্থ হল ইউরিয়া।",
+                question: "উল্লেখিত পদার্থ যে চক্রের মাধ্যমে উৎপন্ন হয় তার নাম কি?",
+                options: ["অরনিথিন চক্র", "ফ্যাটি এসিড চক্র", "নাইট্রোজেন চক্র", "ক্রেবস চক্র"],
+                answer: 0,
+                explanation: "যকৃতে ইউরিয়া উৎপাদনের প্রক্রিয়াটি অরনিথিন চক্র নামে পরিচিত।"
+            },
+            {
+                id: 26,
+            
+                question: "পূর্ণবয়স্ক সুস্থ মানুষের দুই বৃক্কে প্রতি মিনিটে মোট রক্ত সঞ্চালনের পরিমাণ—",
+                options: ["২৫০ মি: লি:", "১২৫ মি: লি:", "৩৭৫ মি: লি", "১২০০ মি: লি:"],
+                answer: 3,
+                explanation: "সুস্থ মানুষের উভয় বৃক্কে প্রতি মিনিটে আনুমানিক ১২০০ মিলিমিটার (১.২ লিটার) রক্ত প্রবাহিত হয়।"
+            },
+            {
+                id: 27,
+                
+                question: "নিচের কোনটি নাইট্রোজেনবিহীন পদার্থ?",
+                options: ["ল্যাকটিক এসিড", "ক্রিয়েটিনিন", "অ্যামোনিয়া", "ইউরিয়া"],
+                answer: 0,
+                explanation: "ল্যাকটিক অ্যাসিড (C3H6O3) এ কোনো নাইট্রোজেন পরমাণু নেই।"
+            },
+            {
+                id: 28,
+                
+                question: "নিচের কোন হরমোন রক্তে সোডিয়ামের মাত্রা নিয়ন্ত্রণ করে?",
+                options: ["রেনিন", "অ্যাঞ্জিওটেনসিন", "অ্যালডোস্টেরন", "অ্যান্টিডাইইউরেটিক হরমোন"],
+                answer: 2,
+                explanation: "অ্যালডোস্টেরন হরমোন বৃক্কীয় নালিকায় সোডিয়াম পুনঃশোষণ বৃদ্ধি করে রক্তের Na+ মাত্রা নিয়ন্ত্রণ করে।"
+            },
+            {
+                id: 29,
+                
+                question: "হেনলির লুপের অবস্থান বৃক্কের কোথায়?",
+                options: ["বৃক্কীয় নালিকায়", "রেনাল করপাসলে", "এফারেন্ট ধমনিকাতে", "ইফারেন্ট ধমনিকাতে"],
+                answer: 0,
+                explanation: "হেনলির লুপ হলো বৃক্কীয় নালিকা বা রেনাল টিউবিউল-এর একটি বিশিষ্ট অংশ।"
+            },
+            {
+                id: 30,
+                
+                question: "দাতার দেহ থেকে বৃক্ক সংগ্রহের কতক্ষণের মধ্যে গ্রহীতার দেহে স্থাপন করতে হয়?",
+                options: ["৭২ ঘন্টার মধ্যে", "৪৮ ঘন্টার মধ্যে", "১০০ ঘন্টার মধ্যে", "২ ঘন্টার মধ্যে"],
+                answer: 1,
+                explanation: "সংগৃহীত বৃক্ক উপযুক্ত সংরক্ষণে রেখে ৪৮ ঘণ্টার মধ্যে প্রতিস্থাপন বা ট্রান্সপ্লান্ট করতে হয়।"
+            }
+        ];
+
+        // State Variables
+        let currentRoll = null;
+        let userAnswers = {};
+
+        // Theme Toggle Functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-sun text-amber-500 text-lg';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-moon text-lg';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize Theme Setup
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const icon = document.getElementById('themeIcon');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                icon.className = 'fa-solid fa-sun text-amber-500 text-lg';
+            } else {
+                document.documentElement.classList.add('dark');
+                icon.className = 'fa-solid fa-moon text-lg';
+            }
+        })();
+
+        // Step 1: Handle Student Roll Verification
+        function handleRollSubmit(e) {
+            e.preventDefault();
+            const rollInput = document.getElementById('rollInput').value.trim();
+            const errorDiv = document.getElementById('loginError');
+
+            if (!VALID_ROLLS.includes(rollInput)) {
+                errorDiv.classList.remove('hidden');
+                document.getElementById('loginErrorMsg').innerText = "অকার্যকর রোল নম্বর! সঠিক রোল কোড প্রবেশ করান।";
+                return;
+            }
+
+            errorDiv.classList.add('hidden');
+            currentRoll = rollInput;
+
+            // Check if student has already completed exam on this device/browser
+            const savedResult = localStorage.getItem(`exam_result_${currentRoll}`);
+
+            if (savedResult) {
+                // Show Previous Exam Result
+                const data = JSON.parse(savedResult);
+                showResultView(data);
+            } else {
+                // Render Quiz Questions and Start
+                startQuiz();
+            }
+        }
+
+        // Step 2: Render Questions & Display Exam View
+        function startQuiz() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('displayRoll').innerText = currentRoll;
+
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questionsData.forEach((q, idx) => {
+                const optionLetters = ['ক', 'খ', 'গ', 'ঘ'];
+                
+                let qHtml = `
+                <div class="bg-white dark:bg-slate-800 p-5 md:p-6 rounded-2xl shadow-md border border-gray-100 dark:border-slate-700 space-y-4">
+                    ${q.stem ? `
+                        <div class="p-3.5 bg-brand-50 dark:bg-brand-950/40 border-l-4 border-brand-500 rounded-r-xl text-sm font-medium text-brand-900 dark:text-brand-200">
+                            <strong>উদ্দীপক:</strong> ${q.stem.replace(/\n/g, '<br>')}
+                        </div>
+                    ` : ''}
+
+                    <div class="flex justify-between items-start gap-2">
+                        <h4 class="text-base md:text-lg font-bold text-gray-900 dark:text-white leading-relaxed">
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold mr-1">${idx + 1}.</span> 
+                            ${q.question}
+                        </h4>
+                        ${q.tag ? `<span class="shrink-0 text-xs font-bold px-2.5 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md">${q.tag}</span>` : ''}
+                    </div>
+
+                    ${q.stimulus ? `
+                        <div class="text-sm font-semibold text-gray-700 dark:text-gray-300 pl-4 py-1 border-l-2 border-gray-300 dark:border-slate-600 space-y-1">
+                            ${q.stimulus.split('\n').map(item => `<div>${item}</div>`).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                        ${q.options.map((opt, oIdx) => `
+                            <label class="option-label flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900/60 hover:bg-gray-100 dark:hover:bg-slate-700/60 cursor-pointer transition">
+                                <input type="radio" name="q_${q.id}" value="${oIdx}" onchange="updateAnswer(${q.id}, ${oIdx})" class="w-4 h-4 text-brand-600 focus:ring-brand-500 border-gray-300">
+                                <span class="ml-3 font-semibold text-gray-700 dark:text-gray-300 text-sm">
+                                    (${optionLetters[oIdx]}) ${opt}
+                                </span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+                `;
+                container.insertAdjacentHTML('beforeend', qHtml);
+            });
+
+            updateCounter();
+        }
+
+        // Track selected answer count
+        function updateAnswer(qId, val) {
+            userAnswers[qId] = val;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const count = Object.keys(userAnswers).length;
+            document.getElementById('answeredCounter').innerText = `${count} / ৩০`;
+        }
+
+        // Step 3: Handle Quiz Submission & Formspree Integration
+        async function handleQuizSubmit(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>জমা দেওয়া হচ্ছে...</span>`;
+
+            // Calculate Score
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            const answerDetails = {};
+
+            questionsData.forEach(q => {
+                const userChoice = userAnswers[q.id];
+                if (userChoice === undefined) {
+                    unansweredCount++;
+                    answerDetails[`Q${q.id}`] = "উত্তর দেওয়া হয়নি";
+                } else if (userChoice === q.answer) {
+                    correctCount++;
+                    answerDetails[`Q${q.id}`] = `সঠিক (পছন্দ: ${q.options[userChoice]})`;
+                } else {
+                    wrongCount++;
+                    answerDetails[`Q${q.id}`] = `ভুল (পছন্দ: ${q.options[userChoice]}, সঠিক: ${q.options[q.answer]})`;
+                }
+            });
+
+            const resultData = {
+                roll: currentRoll,
+                score: correctCount,
+                total: questionsData.length,
+                correct: correctCount,
+                wrong: wrongCount,
+                unanswered: unansweredCount,
+                timestamp: new Date().toLocaleString('bn-BD'),
+                userAnswers: userAnswers
+            };
+
+            // 1. Save to LocalStorage to lock exam for this roll
+            localStorage.setItem(`exam_result_${currentRoll}`, JSON.stringify(resultData));
+
+            // 2. Send Data to Formspree API
+            try {
+                await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        student_roll: currentRoll,
+                        total_score: `${correctCount} / 30`,
+                        submission_time: resultData.timestamp,
+                        answers_summary: answerDetails
+                    })
+                });
+            } catch (err) {
+                console.error("Formspree Submission Error:", err);
+            }
+
+            // Render Result
+            showResultView(resultData);
+        }
+
+        // Step 4: Display Result & Generate Solve Sheet
+        function showResultView(data) {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+
+            document.getElementById('resultRoll').innerText = data.roll;
+            document.getElementById('scoreObtained').innerText = data.score;
+            document.getElementById('scoreCorrect').innerText = data.correct;
+            document.getElementById('scoreWrong').innerText = data.wrong;
+            document.getElementById('scoreUnanswered').innerText = data.unanswered;
+
+            renderSolveSheet(data.userAnswers || {});
+        }
+
+        // Direct PDF Download Logic using html2pdf.js
+        function downloadSolveSheetPDF() {
+            const btn = document.getElementById('pdfDownloadBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>ফাইল প্রসেস হচ্ছে...</span>`;
+
+            // Prepare PDF container element with clear light mode styling
+            const element = document.createElement('div');
+            element.className = 'pdf-page space-y-6';
+            
+            const headerHtml = `
+                <div style="border-bottom: 2px solid #22c55e; padding-bottom: 12px; margin-bottom: 20px; text-align: center;">
+                    <h1 style="font-size: 22px; font-weight: bold; color: #15803d; margin: 0;">জীববিজ্ঞান ১ম/২য় পত্র - সমাধানপত্র</h1>
+                    <p style="font-size: 13px; color: #4b5563; margin: 4px 0 0 0;">অধ্যায়: মানব শারীরতত্ত্ব (বর্জ্য ও নিষ্কাশন)</p>
+                    <div style="margin-top: 8px; font-size: 12px; font-weight: bold; color: #1f2937;">
+                        পরীক্ষার্থী রোল: <span style="color: #16a34a;">${currentRoll}</span> | 
+                        প্রাপ্ত নম্বর: <span style="color: #16a34a;">${document.getElementById('scoreObtained').innerText} / 30</span> |
+                        তারিখ: ${new Date().toLocaleDateString('bn-BD')}
+                    </div>
+                </div>
+            `;
+            
+            // Clone the solve sheet HTML for PDF rendering
+            const solveContent = document.getElementById('solveSheetContainer').cloneNode(true);
+            
+            // Ensure light theme styling inside PDF clone
+            solveContent.querySelectorAll('.solve-card').forEach(card => {
+                card.style.backgroundColor = '#ffffff';
+                card.style.color = '#111827';
+                card.style.borderColor = '#e5e7eb';
+            });
+            solveContent.querySelectorAll('.text-white').forEach(el => {
+                el.style.color = '#111827';
+            });
+
+            element.innerHTML = headerHtml + solveContent.innerHTML;
+
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     `HSC_Biology_Solve_Sheet_Roll_${currentRoll}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }).catch(err => {
+                console.error('PDF generation error:', err);
+                alert('PDF ডাউনলোডে সমস্যা হয়েছে। দয়া করে প্রিন্ট বাটন ব্যবহার করুন।');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            });
+        }
+
+        // Generate Print-friendly White Background Solve Sheet
+        function renderSolveSheet(answers) {
+            const container = document.getElementById('solveSheetContainer');
+            container.innerHTML = '';
+            const optionLetters = ['ক', 'খ', 'গ', 'ঘ'];
+
+            questionsData.forEach((q, idx) => {
+                const userChoice = answers[q.id];
+                const isCorrect = userChoice === q.answer;
+                const isUnanswered = userChoice === undefined;
+
+                let statusBadge = '';
+                if (isUnanswered) {
+                    statusBadge = `<span class="px-3 py-1 text-xs font-bold bg-amber-100 text-amber-800 rounded-full border border-amber-300">উত্তর দেওয়া হয়নি</span>`;
+                } else if (isCorrect) {
+                    statusBadge = `<span class="px-3 py-1 text-xs font-bold bg-green-100 text-green-800 rounded-full border border-green-300"><i class="fa-solid fa-check mr-1"></i> সঠিক</span>`;
+                } else {
+                    statusBadge = `<span class="px-3 py-1 text-xs font-bold bg-red-100 text-red-800 rounded-full border border-red-300"><i class="fa-solid fa-xmark mr-1"></i> ভুল উত্তর</span>`;
+                }
+
+                let solveCard = `
+                <div class="solve-card bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-gray-200 dark:border-slate-700 space-y-4">
+                    <div class="flex justify-between items-start gap-4">
+                        <h4 class="text-base font-bold text-gray-900 dark:text-white leading-relaxed">
+                            <span class="text-brand-600 font-extrabold mr-1">${idx + 1}.</span> 
+                            ${q.question}
+                        </h4>
+                        <div class="shrink-0">${statusBadge}</div>
+                    </div>
+
+                    ${q.stem ? `
+                        <div class="p-3 bg-gray-100 dark:bg-slate-700/50 border-l-4 border-gray-400 rounded-r-xl text-xs font-medium text-gray-800 dark:text-gray-200">
+                            <strong>উদ্দীপক:</strong> ${q.stem.replace(/\n/g, '<br>')}
+                        </div>
+                    ` : ''}
+
+                    ${q.stimulus ? `
+                        <div class="text-xs font-semibold text-gray-600 dark:text-gray-300 pl-3 border-l-2 border-gray-300 dark:border-slate-600 space-y-1">
+                            ${q.stimulus.split('\n').map(item => `<div>${item}</div>`).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+                        ${q.options.map((opt, oIdx) => {
+                            let optStyle = "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 text-gray-700 dark:text-gray-300";
+                            
+                            if (oIdx === q.answer) {
+                                optStyle = "border-green-500 bg-green-50 dark:bg-green-950/40 text-green-800 dark:text-green-300 font-bold";
+                            } else if (oIdx === userChoice && !isCorrect) {
+                                optStyle = "border-red-500 bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300 font-bold";
+                            }
+
+                            return `
+                                <div class="p-3 rounded-lg border ${optStyle} text-sm flex items-center justify-between">
+                                    <span>(${optionLetters[oIdx]}) ${opt}</span>
+                                    ${oIdx === q.answer ? '<i class="fa-solid fa-circle-check text-green-600"></i>' : ''}
+                                    ${oIdx === userChoice && !isCorrect ? '<i class="fa-solid fa-circle-xmark text-red-600"></i>' : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <div class="p-3.5 bg-blue-50 dark:bg-slate-900/80 rounded-xl border border-blue-100 dark:border-slate-700 text-xs text-blue-900 dark:text-blue-200 space-y-1">
+                        <div class="font-bold text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>ব্যাখ্যা:</span>
+                        </div>
+                        <p class="leading-relaxed">${q.explanation}</p>
+                    </div>
+                </div>
+                `;
+                container.insertAdjacentHTML('beforeend', solveCard);
+            });
+        }
+    </script>
+</body>
+</html>
